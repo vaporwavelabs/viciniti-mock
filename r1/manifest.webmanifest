@@ -1,0 +1,19 @@
+{
+  "name": "R1 Project",
+  "short_name": "R1",
+  "description": "Motorcycle route planner: twisty routing, round trips, offline maps.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1018",
+  "theme_color": "#0b1018",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

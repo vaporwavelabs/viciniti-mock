@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b1018"/>
+  <path d="M96 372c60-10 76-74 132-88s72 54 128 30 44-150 60-174" fill="none" stroke="#7dffc4" stroke-width="30" stroke-linecap="round"/>
+  <text x="96" y="208" font-family="system-ui,Arial,sans-serif" font-weight="800" font-size="150" fill="#f4f7fb">R1</text>
+</svg>

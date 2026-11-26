@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1018" />
+  <title>R1 Project</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="map" aria-label="Map"></div>
+
+  <header id="top">
+    <div class="brand"><b>R1</b><span>Project</span></div>
+    <div id="net" class="pill" role="status">Online</div>
+  </header>
+
+  <div id="navTop" hidden>
+    <div id="navArrow" aria-hidden="true">↑</div>
+    <div class="nav-main">
+      <div id="navDist">—</div>
+      <div id="navText">Starting…</div>
+    </div>
+  </div>
+  <div id="navBanner" role="status" hidden></div>
+
+  <section id="sheet" aria-label="Planner">
+    <button id="locate" class="fab" type="button" aria-label="Show my location">◎</button>
+    <button id="grip" type="button" aria-label="Show or hide the panel"><i></i></button>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="plan" aria-selected="true">Plan</button>
+      <button role="tab" data-tab="loop" aria-selected="false">Loop</button>
+      <button role="tab" data-tab="offline" aria-selected="false">Offline</button>
+      <button role="tab" data-tab="saved" aria-selected="false">Saved</button>
+    </div>
+
+    <div class="panels">
+      <div class="panel" id="p-plan">
+        <div id="status" class="status" role="status" hidden></div>
+        <div id="routeCard" hidden></div>
+        <div class="search">
+          <input id="q" type="search" placeholder="Search a place to add" autocomplete="off" aria-label="Search a place" />
+          <div id="results" class="results" hidden></div>
+        </div>
+        <div id="wps" class="wps"></div>
+        <p id="planHint" class="hint">Tap the map to drop your start, then each stop. Drag a pin to adjust it.</p>
+        <div class="row">
+          <button id="useGps" class="btn ghost" type="button">Start from my location</button>
+          <button id="clearWps" class="btn ghost" type="button">Clear</button>
+        </div>
+
+        <details class="prefs">
+          <summary>Ride preferences</summary>
+          <label class="lab" id="profLab">Default route style</label>
+          <div id="profiles" class="seg" role="radiogroup" aria-labelledby="profLab"></div>
+          <label class="lab" for="surface">Road surface</label>
+          <select id="surface">
+            <option value="paved">Pavement only</option>
+            <option value="any">Some unpaved is fine</option>
+            <option value="gravel">Gravel friendly</option>
+          </select>
+          <label class="check"><input type="checkbox" id="avoidTolls" /> Avoid toll roads</label>
+          <label class="check"><input type="checkbox" id="avoidFerries" /> Avoid ferries</label>
+          <label class="check"><input type="checkbox" id="voice" /> Spoken directions</label>
+          <label class="lab" for="units">Units</label>
+          <select id="units">
+            <option value="mi">Miles</option>
+            <option value="km">Kilometres</option>
+          </select>
+        </details>
+
+        <div class="row">
+          <label class="btn ghost file">Import GPX<input id="gpxIn" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden /></label>
+        </div>
+      </div>
+
+      <div class="panel" id="p-loop" hidden>
+        <p class="hint">Round trips from your location, or tap the map to pick a start.</p>
+        <label class="lab" for="loopLen">Length: <b id="loopLenOut"></b></label>
+        <input id="loopLen" type="range" min="20" max="300" step="10" value="80" />
+        <label class="lab" id="dirLab">Head out toward</label>
+        <div id="loopDirs" class="seg" role="radiogroup" aria-labelledby="dirLab"></div>
+        <button id="loopGo" class="btn mint" type="button">Find loops</button>
+        <div id="loopStatus" class="status" role="status" hidden></div>
+        <div id="loopList" class="list"></div>
+      </div>
+
+      <div class="panel" id="p-offline" hidden>
+        <div id="offInfo" class="hint"></div>
+        <div class="row">
+          <button id="dlRoute" class="btn mint" type="button">Save route corridor</button>
+          <button id="dlView" class="btn ghost" type="button">Save visible area</button>
+        </div>
+        <div id="dlConfirm" class="card" hidden></div>
+        <div id="dlProgress" class="card" hidden>
+          <div id="dlLabel">Downloading…</div>
+          <div class="bar"><i id="dlBar"></i></div>
+          <button id="dlCancel" class="btn ghost" type="button">Cancel</button>
+        </div>
+        <div id="regions" class="list"></div>
+      </div>
+
+      <div class="panel" id="p-saved" hidden>
+        <div id="savedList" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <button id="recentre" class="fab" type="button" aria-label="Re-centre on me" hidden>◎</button>
+
+  <div id="navBar" hidden>
+    <div class="stat"><b id="navSpeed">0</b><span id="navSpeedUnit">mph</span></div>
+    <div class="stat"><b id="navRemain">—</b><span>left</span></div>
+    <div class="stat"><b id="navEta">—</b><span>arrive</span></div>
+    <button id="navEnd" class="btn danger" type="button">End</button>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
